@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-import bg1 from "../assets/bg5.webp";
+import jugnuVideo from "../assets/jugnu1.mp4";
 
 const gallerySlides = [
 	[
@@ -42,15 +41,18 @@ const gallerySlides = [
 >
 	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
 		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-			<!-- Left Column: Large Featured Photograph -->
+			<!-- Left Column: Reel Video -->
 			<div class="lg:col-span-6">
-				<div class="aspect-[11/10] w-full overflow-hidden rounded-sm bg-[#EFE5D2] shadow-sm">
-					<Image
-						src={bg1}
-						alt="Travelers walking along a sunlit forest and meadow trail in the Himalayas"
+				<div class="mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-xl bg-[#EFE5D2] shadow-sm">
+					<video
+						src={jugnuVideo}
 						class="h-full w-full object-cover object-center"
-						loading="lazy"
-					/>
+						autoplay
+						loop
+						playsinline
+						controls
+						aria-label="Jugnu, November 2026 journey in Chail"
+					></video>
 				</div>
 			</div>
 

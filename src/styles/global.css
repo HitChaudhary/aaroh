@@ -22,5 +22,6 @@
     background-color: var(--color-obsidian);
     color: var(--color-cream);
     font-family: var(--font-sans);
+    background-color: white !important;
   }
 }

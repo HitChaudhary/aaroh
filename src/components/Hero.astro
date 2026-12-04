@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-import bg1 from "../assets/bg1.jpg";
+import heroVideo from "../assets/hero-hq1.mp4";
 ---
 
 <section
@@ -9,13 +8,15 @@ import bg1 from "../assets/bg1.jpg";
 >
 	<!-- Cinematic Background -->
 	<div class="hero-image-wrap absolute inset-0 overflow-hidden">
-		<Image
-			src={bg1}
-			alt="A lone traveler walking along a sunlit meadow trail toward mountain peaks and a calm lake at sunrise"
+		<video
+			src={heroVideo}
 			class="hero-bg absolute inset-0 h-full w-full object-cover object-center"
-			loading="eager"
-			fetchpriority="high"
-		/>
+			autoplay
+			muted
+			loop
+			playsinline
+			aria-hidden="true"
+		></video>
 	</div>
 
 	<!-- Atmospheric Overlays -->
@@ -36,7 +37,7 @@ import bg1 from "../assets/bg1.jpg";
 	></div>
 
 	<!-- Hero Content -->
-	<div class="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-12">
+	<div class="relative z-10 mx-auto w-full max-w-[96rem] px-5 sm:px-8 lg:px-10">
 		<div class="max-w-2xl">
 			<!-- Eyebrow -->
 			<div class="hero-eyebrow mb-6 flex items-center gap-3">

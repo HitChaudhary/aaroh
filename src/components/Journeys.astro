@@ -7,6 +7,7 @@ interface Journey {
 	type: JourneyType;
 	place: string;
 	region: string;
+	days: string;
 	date: string;
 	description: string;
 	status: JourneyStatus;
@@ -26,130 +27,110 @@ const filters = [
 
 const journeys: Journey[] = [
 	{
-		id: "zanskar",
-		type: "Route",
-		place: "Zanskar",
-		region: "Ladakh",
-		date: "14 – 22 Jun 2026",
+		id: "aangan",
+		type: "Original",
+		place: "Aangan",
+		region: "Kullu",
+		days: "7 days",
+		date: "14 – 20 Jun 2026",
 		description:
-			"Walk high glacial passes beneath Gonbo Rangjon and spend unhurried evenings in remote cliffside monasteries.",
+			"A village, a courtyard, and a slower way of being in the mountains.",
 		status: "Open",
 		statusHeadline: "Bookings Open · 4 Places Left",
 		statusNote:
-			"Small cohort of 10 travelers. Includes mountain homestays, local Ladakhi guides, and acclimatization pacing.",
+			"Small cohort of 10 travelers with village homestays and local hosts.",
 		ctaLabel: "Request Departure Dossier",
 		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Gonbo_Rangjon_Shinko_La_Zanskar_Jun24_A7CR_00332.jpg/960px-Gonbo_Rangjon_Shinko_La_Zanskar_Jun24_A7CR_00332.jpg",
 		alt: "Gonbo Rangjon peak rising above the Zanskar valley trail in Ladakh",
 	},
 	{
-		id: "spiti",
+		id: "baudhash",
 		type: "Route",
-		place: "Spiti Valley",
-		region: "Himachal Pradesh",
-		date: "04 – 11 Jul 2026",
+		place: "Baudhash",
+		region: "Lahaul–Spiti",
+		days: "9 days",
+		date: "04 – 12 Jul 2026",
 		description:
-			"Trace ancient whitewashed gompas perched above the Spiti river across stark high-altitude desert plateaus.",
+			"A high-altitude traverse through ancient landscapes and living traditions.",
 		status: "Waiting",
 		statusHeadline: "Waitlist Active · Cohort Full",
 		statusNote:
-			"All 10 seats for July are currently held. Join the priority waitlist to receive first notice if a place opens.",
+			"All 10 seats are currently held. Join the priority waitlist to receive first notice if a place opens.",
 		ctaLabel: "Join Priority Waitlist",
 		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Kee_monastery_Spiti_Valley_%28edited%29.jpg/960px-Kee_monastery_Spiti_Valley_%28edited%29.jpg",
 		alt: "Key Monastery perched on a terraced ridge in Spiti Valley",
 	},
 	{
-		id: "meghalaya",
+		id: "aaranyar",
 		type: "Original",
-		place: "Meghalaya",
-		region: "Khasi Hills",
-		date: "18 – 24 Sep 2026",
+		place: "Aaranyar",
+		region: "Himachal",
+		days: "6 days",
+		date: "18 – 23 Sep 2026",
 		description:
-			"Follow monsoon mist through emerald cloud forests, living root bridges, and sunlit limestone canyon falls.",
+			"A forested retreat shaped by crafts, community and quiet mountain life.",
 		status: "Open",
 		statusHeadline: "Bookings Open · 6 Places Left",
 		statusNote:
-			"Post-monsoon clarity with guided forest walks led by Khasi conservationists and village hosts.",
+			"Guided forest walks and craft sessions led by village hosts.",
 		ctaLabel: "Request Departure Dossier",
 		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/960px-NohKaLikai_Falls_V2_Wiki.jpg",
 		alt: "Nohkalikai Falls plunging through lush green cliffs in Meghalaya",
 	},
 	{
-		id: "hampi",
+		id: "nivada",
 		type: "Route",
-		place: "Hampi",
-		region: "Karnataka",
-		date: "12 – 17 Nov 2026",
+		place: "Nivada",
+		region: "Spiti",
+		days: "8 days",
+		date: "12 – 19 Nov 2026",
 		description:
-			"Wander boulder-strewn Vijayanagara stone sanctuaries and calm Tungabhadra riverbanks at golden sunrise.",
+			"A winter journey into high mountain valleys, where life moves to a different tempo.",
 		status: "Waiting",
 		statusHeadline: "Waitlist Active · 2nd Group Pending",
 		statusNote:
-			"Our November architectural study walk is at capacity; a second late-November departure is under review.",
+			"This departure is at capacity; a second group is under review.",
 		ctaLabel: "Join Priority Waitlist",
 		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hampi_virupaksha_temple_sunrise.jpg/960px-Hampi_virupaksha_temple_sunrise.jpg",
 		alt: "Virupaksha Temple gopuram silhouetted against a warm Hampi sunrise",
 	},
 	{
-		id: "kutch",
-		type: "Original",
-		place: "Rann of Kutch",
-		region: "Gujarat",
-		date: "05 – 10 Dec 2026",
+		id: "bisa",
+		type: "Route",
+		place: "Bisa",
+		region: "Kinnaur",
+		days: "7 days",
+		date: "05 – 11 Dec 2026",
 		description:
-			"Cross luminous white salt horizons and quiet weaving villages under expansive winter twilight skies.",
+			"A cultural route through remote settlements, monasteries and mountain passes.",
 		status: "Closed",
 		statusHeadline: "Departure Closed · Season Complete",
 		statusNote:
-			"Bookings for this December crossing are closed. Leave your email to receive early dates for Winter 2027.",
+			"Bookings for this departure are closed. Leave your email to receive early dates for 2027.",
 		ctaLabel: "Notify Me for 2027",
 		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Salt_desert%2C_Great_Rann_of_Kutch_%2816494913578%29.jpg/960px-Salt_desert%2C_Great_Rann_of_Kutch_%2816494913578%29.jpg",
 		alt: "Endless white salt flats of the Great Rann of Kutch in Gujarat",
 	},
 ];
-
-const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
-	{
-		Open: {
-			pill: "border-teal-sky/60 bg-obsidian/80 text-cream",
-			dot: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]",
-		},
-		Waiting: {
-			pill: "border-gold/60 bg-obsidian/80 text-gold-light",
-			dot: "bg-gold shadow-[0_0_8px_rgba(230,168,76,0.85)]",
-		},
-		Closed: {
-			pill: "border-crimson/70 bg-obsidian/85 text-sand",
-			dot: "bg-crimson-hover",
-		},
-	};
 ---
 
 <style>
 	/* =========================================
-	   JOURNEY SECTION ANIMATIONS
+	   JOURNEYS · refined, restrained motion
 	========================================= */
 
 	:root {
-		--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-		--ease-media: cubic-bezier(0.2, 0.7, 0.2, 1);
+		--ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	/* Scroll reveal default (visible if JS/observer hasn't gated it) */
-	[data-reveal] {
-		opacity: 1;
-		transform: none;
-	}
-
+	/* Scroll reveal: soft fade + short rise, staggered per card */
 	.reveal-ready [data-reveal] {
 		opacity: 0;
-		transform: translate3d(0, 24px, 0);
+		transform: translate3d(0, 18px, 0);
 		transition:
-			opacity 720ms var(--ease-out-expo),
-			transform 720ms var(--ease-out-expo);
-	}
-
-	.reveal-ready [data-reveal].is-animating {
-		will-change: opacity, transform;
+			opacity 900ms var(--ease-premium),
+			transform 900ms var(--ease-premium);
+		transition-delay: calc(var(--i, 0) * 90ms);
 	}
 
 	.reveal-ready [data-reveal].is-revealed {
@@ -157,99 +138,74 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 		transform: translate3d(0, 0, 0);
 	}
 
-	/* Accent rule draw */
-	.journey-rule {
-		transform: scaleX(0);
-		transform-origin: left center;
-		transition: transform 650ms var(--ease-out-expo) 120ms;
+	/* Filtered-in cards re-enter gently */
+	.journey-card[hidden] {
+		display: none;
 	}
 
-	.reveal-ready [data-reveal="heading"].is-revealed .journey-rule {
-		transform: scaleX(1);
+	.journey-enter {
+		animation: journey-enter 700ms var(--ease-premium) both;
 	}
 
-	/* Staggered card entrance */
-	.journey-card:nth-child(1) {
-		transition-delay: 0ms;
-	}
-	.journey-card:nth-child(2) {
-		transition-delay: 90ms;
-	}
-	.journey-card:nth-child(3) {
-		transition-delay: 180ms;
-	}
-	.journey-card:nth-child(4) {
-		transition-delay: 270ms;
-	}
-	.journey-card:nth-child(5) {
-		transition-delay: 360ms;
+	@keyframes journey-enter {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 14px, 0);
+		}
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
 	}
 
-	/* Image scale + subtle parallax drift */
+	/* Slow, subtle image zoom on hover */
 	.journey-image {
-		transform: scale(1.02) translate3d(0, 0, 0);
-		transition: transform 950ms var(--ease-media);
+		transition: transform 1400ms var(--ease-premium);
 	}
 
 	.journey-card:hover .journey-image,
 	.journey-card:focus-within .journey-image {
-		transform: scale(1.075) translate3d(0, -2px, 0);
-		will-change: transform;
+		transform: scale(1.04);
 	}
 
-	/* Subtle light sheen across card surface on hover */
-	.journey-sheen {
-		background: linear-gradient(
-			115deg,
-			transparent 20%,
-			rgba(255, 248, 231, 0.06) 48%,
-			transparent 76%
-		);
-		transform: translateX(-110%);
-		transition: transform 850ms var(--ease-out-expo);
+	/* Arrow nudge on links */
+	.journey-arrow {
+		transition: transform 500ms var(--ease-premium);
 	}
 
-	.journey-card:hover .journey-sheen {
-		transform: translateX(110%);
+	.journey-cta:hover .journey-arrow,
+	.journey-cta:focus-visible .journey-arrow {
+		transform: translateX(5px);
 	}
 
-	/* Card hover & elevation */
-	.journey-card {
-		transition:
-			transform 420ms var(--ease-out-expo),
-			border-color 320ms ease,
-			background-color 320ms ease,
-			box-shadow 420ms var(--ease-out-expo);
+	/* Filter underline draws in from the left */
+	.journey-filter {
+		position: relative;
+		transition: color 400ms ease;
 	}
 
-	.journey-card:hover {
-		will-change: transform, box-shadow;
-		box-shadow: 0 20px 46px -22px rgba(0, 0, 0, 0.65);
+	.journey-filter::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 1px;
+		background: currentColor;
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: transform 600ms var(--ease-premium);
 	}
 
-	/* Open status indicator pulse */
-	.journey-status-dot.is-open {
-		animation: journey-status-pulse 2.8s ease-in-out infinite;
+	.journey-filter:hover::after,
+	.journey-filter[aria-pressed="true"]::after {
+		transform: scaleX(1);
 	}
 
-	@keyframes journey-status-pulse {
-		0%,
-		100% {
-			box-shadow:
-				0 0 0 0 rgba(52, 211, 153, 0.15),
-				0 0 8px rgba(52, 211, 153, 0.7);
-		}
-		50% {
-			box-shadow:
-				0 0 0 5px rgba(52, 211, 153, 0.06),
-				0 0 14px rgba(52, 211, 153, 0.9);
-		}
-	}
-
-	/* Modal backdrop & panel */
+	/* Modal: quiet fade + slight lift */
 	.journey-modal-backdrop {
 		opacity: 0;
-		transition: opacity 280ms ease;
+		transition: opacity 300ms ease;
 	}
 
 	.journey-modal-backdrop.is-visible {
@@ -258,96 +214,72 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 
 	.journey-modal-panel {
 		opacity: 0;
-		transform: translate3d(0, 22px, 0) scale(0.97);
+		transform: translate3d(0, 12px, 0);
 		transition:
-			opacity 280ms ease,
-			transform 420ms var(--ease-out-expo);
+			opacity 300ms ease,
+			transform 500ms var(--ease-premium);
 	}
 
 	.journey-modal-backdrop.is-visible .journey-modal-panel {
 		opacity: 1;
-		transform: translate3d(0, 0, 0) scale(1);
+		transform: translate3d(0, 0, 0);
 	}
 
-	/* Feedback banner entrance */
 	.modal-feedback-enter {
-		animation: feedback-pop 340ms var(--ease-out-expo) both;
+		animation: journey-enter 400ms var(--ease-premium) both;
 	}
 
-	@keyframes feedback-pop {
-		from {
-			opacity: 0;
-			transform: translate3d(0, 6px, 0);
-		}
-		to {
-			opacity: 1;
-			transform: translate3d(0, 0, 0);
-		}
-	}
-
-	/* Reduced motion accessibility */
 	@media (prefers-reduced-motion: reduce) {
 		.reveal-ready [data-reveal],
-		.journey-rule,
+		.journey-enter,
 		.journey-image,
-		.journey-sheen,
-		.journey-card,
+		.journey-arrow,
+		.journey-filter,
+		.journey-filter::after,
 		.journey-modal-backdrop,
 		.journey-modal-panel,
 		.modal-feedback-enter {
 			transition: none !important;
-			transform: none !important;
 			animation: none !important;
-			will-change: auto !important;
+			transform: none !important;
 		}
 
 		.reveal-ready [data-reveal] {
 			opacity: 1 !important;
 		}
 
-		.journey-rule {
+		.journey-filter[aria-pressed="true"]::after {
 			transform: scaleX(1) !important;
-		}
-
-		.journey-status-dot.is-open {
-			animation: none !important;
 		}
 	}
 </style>
 
-<section
-	id="journeys"
-	class="relative border-t border-cream/10 bg-white py-20 sm:py-24 lg:py-28"
->
-	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
+<section id="journeys" class="relative py-20 bg-white sm:py-24 lg:py-28">
+	<div class="mx-auto max-w-[112rem] px-5 sm:px-8 lg:px-12">
 		<!-- Heading + Filters -->
 		<div
 			class="mb-12 flex flex-wrap items-end justify-between gap-6"
 			data-reveal="heading"
 		>
 			<div class="max-w-xl">
-				<div class="mb-3 flex items-center gap-3">
-					<!-- <span
-						class="journey-rule h-px w-8 bg-gold"
-						aria-hidden="true"
-					></span> -->
-					<p class="text-xs font-semibold uppercase tracking-[0.24em] text-crimson">
-						Season 2026 · Curated Departures
-					</p>
-				</div>
-
-				<h2 class="font-serif text-4xl font-medium tracking-tight text-pine sm:text-5xl">
+				<p class="mb-3 text-[11px] font-bold uppercase tracking-[0.3em] text-heading">
 					Journeys
-				</h2>
+				</p>
+
+				<h2 class="section-heading">Journeys</h2>
+
+				<p class="mt-3 font-serif text-base italic text-body sm:text-lg">
+					Curated, small-group experiences in the Indian Himalaya.
+				</p>
 			</div>
 
-			<div class="flex gap-6" role="group" aria-label="Filter journeys">
+			<div class="flex gap-7" role="group" aria-label="Filter journeys">
 				{filters.map((f, i) => (
 					<button
 						type="button"
 						data-filter={f.key}
 						aria-pressed={i === 0 ? "true" : "false"}
-						class="border-b border-transparent pb-1.5 text-sm text-sand transition-colors hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-gold aria-pressed:border-gold aria-pressed:text-cream"
+						class="journey-filter pb-2 font-serif text-[15px] text-body hover:text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-gold aria-pressed:text-heading"
 					>
 						{f.label}
 					</button>
@@ -355,126 +287,107 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 			</div>
 		</div>
 
-		<!-- Journey Cards -->
-		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-			{journeys.map((journey) => {
-				const badge = statusBadgeStyles[journey.status];
-
-				return (
-					<article
-						data-reveal="card"
-						data-type={journey.type.toLowerCase()}
-						data-status={journey.status}
-						class="journey-card group relative flex flex-col overflow-hidden rounded-2xl border border-cream/12 bg-pine/70 hover:-translate-y-1.5 hover:border-gold/50 hover:bg-pine"
-					>
-						<div
-							class="journey-sheen pointer-events-none absolute inset-0 z-10"
-							aria-hidden="true"
+		<!-- Journey Cards: 5 across on large screens -->
+		<div class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-x-7">
+			{journeys.map((journey, index) => (
+				<article
+					data-reveal="card"
+					style={`--i:${index}`}
+					data-type={journey.type.toLowerCase()}
+					data-status={journey.status}
+					class="journey-card flex flex-col"
+				>
+					<div class="relative mb-5 aspect-[4/5] overflow-hidden rounded-xl bg-black/5">
+						<img
+							src={journey.image}
+							alt={journey.alt}
+							loading="lazy"
+							decoding="async"
+							class="journey-image h-full w-full object-cover object-center"
 						/>
+						<span class="absolute left-3.5 top-3.5 rounded-md bg-cream/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-heading backdrop-blur-sm">
+							{journey.type}
+						</span>
+					</div>
 
-						<!-- Card Image -->
-						<div class="relative aspect-[3/4] min-h-[340px] overflow-hidden bg-obsidian xl:min-h-[380px]">
-							<img
-								src={journey.image}
-								alt={journey.alt}
-								loading="lazy"
-								decoding="async"
-								class="journey-image h-full w-full object-cover object-center"
-							/>
+					<h3 class="font-serif text-2xl font-medium leading-tight tracking-tight text-heading xl:text-[1.7rem]">
+						{journey.place}
+					</h3>
 
-							<div
-								class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"
-								aria-hidden="true"
-							/>
+					<p class="mt-2.5 font-serif text-[20px] leading-relaxed text-body">
+						{journey.description}
+					</p>
 
-							<!-- Status Badge -->
-							<button
-								type="button"
-								data-journey-trigger
-								data-journey={JSON.stringify(journey)}
-								class={`absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${badge.pill}`}
-								aria-label={`${journey.place} status: ${journey.status}. Open status details`}
-							>
-								<span
-									class={`journey-status-dot h-2 w-2 rounded-full ${badge.dot} ${journey.status === "Open" ? "is-open" : ""}`}
-									aria-hidden="true"
-								/>
-								<span>{journey.status}</span>
-							</button>
-
-							<!-- Place and Region -->
-							<div class="absolute inset-x-5 bottom-4 z-20">
-								<p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-light/90">
-									{journey.region}
-								</p>
-
-								<h3 class="font-serif text-2xl font-medium leading-tight text-cream xl:text-[1.75rem]">
-									{journey.place}
-								</h3>
-							</div>
-						</div>
-
-						<!-- Card Details -->
-						<div class="relative z-20 flex flex-1 flex-col justify-between p-5 xl:p-6">
-							<div>
-								<p class="mb-2.5 text-sm font-medium tracking-[0.04em] text-gold-light">
-									{journey.date}
-								</p>
-
-								<p class="text-sm leading-relaxed text-sand/90">
-									{journey.description}
-								</p>
-							</div>
-
-							<button
-								type="button"
-								data-journey-trigger
-								data-journey={JSON.stringify(journey)}
-								class="mt-5 inline-flex items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.1em] text-cream/90 transition-colors hover:text-gold-light focus:outline-none focus-visible:underline"
-							>
-								<span>View {journey.status} status</span>
-
+					<div class="mt-auto pt-5">
+						<div class="flex items-center gap-6 font-serif text-sm text-body text-[20px] font-semibold">
+							<span class="inline-flex items-center gap-2">
 								<svg
-									class="h-4 w-4 transition-transform duration-250 ease-out group-hover:translate-x-1"
+									class="h-4 w-4"
 									viewBox="0 0 20 20"
 									fill="none"
 									stroke="currentColor"
-									stroke-width="1.8"
+									stroke-width="1.4"
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									aria-hidden="true"
 								>
-									<path d="M5 10h10" />
-									<path d="M11 6l4 4-4 4" />
+									<rect
+										x="3"
+										y="4.5"
+										width="14"
+										height="12"
+										rx="1.5"
+									/>
+									<path d="M3 8.5h14M7 3v3M13 3v3" />
 								</svg>
+								{journey.days}
+							</span>
+							<span class="inline-flex items-center gap-2">
+								<svg
+									class="h-4 w-4"
+									viewBox="0 0 20 20"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.4"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M10 17s5-4.6 5-9a5 5 0 1 0-10 0c0 4.4 5 9 5 9z" />
+									<circle cx="10" cy="8" r="1.8" />
+								</svg>
+								{journey.region}
+							</span>
+						</div>
+
+						<div class="mt-4 border-t border-black/10 pt-4">
+							<button
+								type="button"
+								data-journey-trigger
+								data-journey={JSON.stringify(journey)}
+								class="journey-cta inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+							>
+								<span>View Journey</span>
+								<span class="journey-arrow" aria-hidden="true">
+									→
+								</span>
 							</button>
 						</div>
-					</article>
-				);
-			})}
+					</div>
+				</article>
+			))}
 		</div>
 
-		<!-- Bottom CTA -->
-		<div class="mt-12 flex justify-center" data-reveal="cta">
+		<!-- Bottom Link -->
+		<div class="mt-14" data-reveal="cta">
 			<a
-				href="#journeys"
-				class="group inline-flex items-center gap-3 rounded-full border border-gold/60 bg-crimson px-8 py-3.5 text-sm font-semibold tracking-[0.08em] text-cream shadow-[0_10px_28px_-8px_rgba(158,47,38,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-light hover:bg-crimson-hover active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+				href="#explore-india"
+				class="journey-cta inline-flex items-center gap-2 border-b border-heading pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
 			>
-				<span>Explore Your Journeys</span>
-
-				<svg
-					class="h-4 w-4 text-gold-light transition-transform duration-300 group-hover:translate-x-1"
-					viewBox="0 0 20 20"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.8"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M4 10h12" />
-					<path d="M11 5l5 5-5 5" />
-				</svg>
+				<span>Explore All Journeys</span>
+				<span class="journey-arrow" aria-hidden="true">
+					→
+				</span>
 			</a>
 		</div>
 	</div>
@@ -491,7 +404,7 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 			<button
 				id="modal-close"
 				type="button"
-				class="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-cream/20 bg-obsidian/75 text-cream transition-all duration-200 hover:scale-105 hover:border-gold hover:text-gold-light active:scale-95"
+				class="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-cream/20 bg-obsidian/75 text-cream hover:border-gold hover:text-gold-light"
 				aria-label="Close pop-up"
 			>
 				<svg
@@ -572,13 +485,13 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 							type="email"
 							required
 							placeholder="Your email address"
-							class="flex-1 rounded-full border border-cream/20 bg-obsidian/70 px-4 py-2.5 text-sm text-cream placeholder:text-sand/50 transition-colors focus:border-gold focus:outline-none"
+							class="flex-1 rounded-full border border-cream/20 bg-obsidian/70 px-4 py-2.5 text-sm text-cream placeholder:text-sand/50 focus:border-gold focus:outline-none"
 						/>
 
 						<button
 							id="modal-submit"
 							type="submit"
-							class="rounded-full bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-obsidian transition-all duration-200 hover:bg-gold-light active:scale-[0.98]"
+							class="rounded-full bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-obsidian hover:bg-gold-light"
 						></button>
 					</div>
 
@@ -630,6 +543,7 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 	let activeObserver: IntersectionObserver | null = null;
 	let activeCloseTimer: number | null = null;
 	let lastTrigger: HTMLElement | null = null;
+	let activeKeyHandler: ((e: KeyboardEvent) => void) | null = null;
 
 	function cleanupJourneysSection() {
 		if (activeObserver) {
@@ -640,14 +554,23 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 			window.clearTimeout(activeCloseTimer);
 			activeCloseTimer = null;
 		}
+		if (activeKeyHandler) {
+			document.removeEventListener("keydown", activeKeyHandler);
+			activeKeyHandler = null;
+		}
 		document.body.style.overflow = "";
 	}
 
 	function initJourneysSection() {
-		cleanupJourneysSection();
-
 		const section = document.getElementById("journeys");
-		if (!section) return;
+		if (!section || section.dataset.ready) return;
+
+		cleanupJourneysSection();
+		section.dataset.ready = "true";
+
+		const prefersReducedMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
 
 		// Journey filters
 		const filterBtns =
@@ -660,22 +583,30 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 				filterBtns.forEach((b) =>
 					b.setAttribute("aria-pressed", String(b === btn)),
 				);
+
+				let shown = 0;
 				cards.forEach((card) => {
 					const show =
 						f === "all" ||
 						(f === "upcoming"
 							? card.dataset.status !== "Closed"
 							: card.dataset.type === f);
-					card.classList.toggle("hidden", !show);
+					card.hidden = !show;
+					card.classList.remove("journey-enter");
+
+					if (show && !prefersReducedMotion) {
+						void card.offsetWidth;
+						card.style.animationDelay = `${shown * 70}ms`;
+						card.classList.add("journey-enter");
+					}
+					if (show) shown++;
 				});
 			}),
 		);
 
+		// Scroll reveal
 		const revealElements =
 			section.querySelectorAll<HTMLElement>("[data-reveal]");
-		const prefersReducedMotion = window.matchMedia(
-			"(prefers-reduced-motion: reduce)",
-		).matches;
 
 		if (prefersReducedMotion || !("IntersectionObserver" in window)) {
 			revealElements.forEach((el) => el.classList.add("is-revealed"));
@@ -687,18 +618,9 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 					entries.forEach((entry) => {
 						if (!entry.isIntersecting) return;
 						const target = entry.target as HTMLElement;
-						target.classList.add("is-animating");
-
 						requestAnimationFrame(() => {
 							target.classList.add("is-revealed");
 						});
-
-						target.addEventListener(
-							"transitionend",
-							() => target.classList.remove("is-animating"),
-							{ once: true },
-						);
-
 						observer.unobserve(target);
 					});
 				},
@@ -711,6 +633,7 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 			revealElements.forEach((el) => activeObserver?.observe(el));
 		}
 
+		// Modal
 		const modal = document.getElementById("journey-modal");
 		const modalClose = document.getElementById("modal-close");
 		const modalImage = document.getElementById(
@@ -830,7 +753,7 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 			}
 		});
 
-		const onKeyDown = (event: KeyboardEvent) => {
+		activeKeyHandler = (event: KeyboardEvent) => {
 			if (
 				event.key === "Escape" &&
 				modal &&
@@ -839,7 +762,7 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 				closeModal();
 			}
 		};
-		document.addEventListener("keydown", onKeyDown, { once: true });
+		document.addEventListener("keydown", activeKeyHandler);
 
 		modalForm?.addEventListener("submit", (event) => {
 			event.preventDefault();

@@ -1,8 +1,10 @@
 ---
 type JourneyStatus = "Open" | "Waiting" | "Closed";
+type JourneyType = "Original" | "Route";
 
 interface Journey {
 	id: string;
+	type: JourneyType;
 	place: string;
 	region: string;
 	date: string;
@@ -15,9 +17,17 @@ interface Journey {
 	alt: string;
 }
 
+const filters = [
+	{ key: "all", label: "All Journeys" },
+	{ key: "original", label: "Originals" },
+	{ key: "route", label: "Routes" },
+	{ key: "upcoming", label: "Upcoming" },
+];
+
 const journeys: Journey[] = [
 	{
 		id: "zanskar",
+		type: "Route",
 		place: "Zanskar",
 		region: "Ladakh",
 		date: "14 – 22 Jun 2026",
@@ -33,6 +43,7 @@ const journeys: Journey[] = [
 	},
 	{
 		id: "spiti",
+		type: "Route",
 		place: "Spiti Valley",
 		region: "Himachal Pradesh",
 		date: "04 – 11 Jul 2026",
@@ -48,6 +59,7 @@ const journeys: Journey[] = [
 	},
 	{
 		id: "meghalaya",
+		type: "Original",
 		place: "Meghalaya",
 		region: "Khasi Hills",
 		date: "18 – 24 Sep 2026",
@@ -63,6 +75,7 @@ const journeys: Journey[] = [
 	},
 	{
 		id: "hampi",
+		type: "Route",
 		place: "Hampi",
 		region: "Karnataka",
 		date: "12 – 17 Nov 2026",
@@ -78,6 +91,7 @@ const journeys: Journey[] = [
 	},
 	{
 		id: "kutch",
+		type: "Original",
 		place: "Rann of Kutch",
 		region: "Gujarat",
 		date: "05 – 10 Dec 2026",
@@ -303,24 +317,42 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 
 <section
 	id="journeys"
-	class="relative border-t border-cream/10 bg-obsidian py-20 sm:py-24 lg:py-28"
+	class="relative border-t border-cream/10 py-20 sm:py-24 lg:py-28"
 >
 	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
-		<!-- Heading -->
-		<div class="mb-12 max-w-xl" data-reveal="heading">
-			<div class="mb-3 flex items-center gap-3">
-				<!-- <span
-					class="journey-rule h-px w-8 bg-gold"
-					aria-hidden="true"
-				></span> -->
-				<p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light">
-					Season 2026 · Curated Departures
-				</p>
+		<!-- Heading + Filters -->
+		<div
+			class="mb-12 flex flex-wrap items-end justify-between gap-6"
+			data-reveal="heading"
+		>
+			<div class="max-w-xl">
+				<div class="mb-3 flex items-center gap-3">
+					<!-- <span
+						class="journey-rule h-px w-8 bg-gold"
+						aria-hidden="true"
+					></span> -->
+					<p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light">
+						Season 2026 · Curated Departures
+					</p>
+				</div>
+
+				<h2 class="font-serif text-4xl font-medium tracking-tight text-cream sm:text-5xl">
+					Journeys
+				</h2>
 			</div>
 
-			<h2 class="font-serif text-4xl font-medium tracking-tight text-cream sm:text-5xl">
-				Journeys
-			</h2>
+			<div class="flex gap-6" role="group" aria-label="Filter journeys">
+				{filters.map((f, i) => (
+					<button
+						type="button"
+						data-filter={f.key}
+						aria-pressed={i === 0 ? "true" : "false"}
+						class="border-b border-transparent pb-1.5 text-sm text-sand transition-colors hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-gold aria-pressed:border-gold aria-pressed:text-cream"
+					>
+						{f.label}
+					</button>
+				))}
+			</div>
 		</div>
 
 		<!-- Journey Cards -->
@@ -331,6 +363,8 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 				return (
 					<article
 						data-reveal="card"
+						data-type={journey.type.toLowerCase()}
+						data-status={journey.status}
 						class="journey-card group relative flex flex-col overflow-hidden rounded-2xl border border-cream/12 bg-pine/70 hover:-translate-y-1.5 hover:border-gold/50 hover:bg-pine"
 					>
 						<div
@@ -614,6 +648,28 @@ const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
 
 		const section = document.getElementById("journeys");
 		if (!section) return;
+
+		// Journey filters
+		const filterBtns =
+			section.querySelectorAll<HTMLButtonElement>("[data-filter]");
+		const cards = section.querySelectorAll<HTMLElement>(".journey-card");
+
+		filterBtns.forEach((btn) =>
+			btn.addEventListener("click", () => {
+				const f = btn.dataset.filter;
+				filterBtns.forEach((b) =>
+					b.setAttribute("aria-pressed", String(b === btn)),
+				);
+				cards.forEach((card) => {
+					const show =
+						f === "all" ||
+						(f === "upcoming"
+							? card.dataset.status !== "Closed"
+							: card.dataset.type === f);
+					card.classList.toggle("hidden", !show);
+				});
+			}),
+		);
 
 		const revealElements =
 			section.querySelectorAll<HTMLElement>("[data-reveal]");

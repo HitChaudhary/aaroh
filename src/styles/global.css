@@ -14,6 +14,9 @@
   --color-crimson-hover: #b83b2e;
   --color-cream: #f7f1e3;
   --color-sand: #d8c8ad;
+  --color-heading: #2b3c3d;
+  --color-ink: #000000;
+  --color-body: #565a51;
 }
 
 @layer base {
@@ -23,5 +26,16 @@
     color: var(--color-cream);
     font-family: var(--font-sans);
     background-color: white !important;
+  }
+}
+
+@layer components {
+  .section-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #2b3c3d;
   }
 }

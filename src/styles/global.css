@@ -1,8 +1,64 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-latin-300-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("../fonts/literata-latin-var-roman.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("../fonts/literata-latin-var-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Literata", Georgia, Cambria, "Times New Roman", serif;
 
   /* Palette derived from src/assets/bg1.jpg */
   --color-obsidian: #141b19;
@@ -10,7 +66,7 @@
   --color-teal-sky: #2c6978;
   --color-gold: #e6a84c;
   --color-gold-light: #f3c87a;
-  --color-crimson: #9e2f26;
+  --color-crimson: #a9603f;
   --color-crimson-hover: #b83b2e;
   --color-cream: #f7f1e3;
   --color-sand: #d8c8ad;
@@ -27,6 +83,18 @@
     font-family: var(--font-sans);
     background-color: white !important;
   }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :where(main section p) {
+    font-size: clamp(1.0625rem, 1.15vw, 1.2rem);
+    font-weight: 500;
+    line-height: 1.65;
+  }
 }
 
 @layer components {
@@ -38,4 +106,5 @@
     letter-spacing: -0.02em;
     color: #2b3c3d;
   }
+
 }

@@ -30,12 +30,12 @@ const testimonials = [
 
 <section
 	id="testimonials"
-	class="border-t border-obsidian/10 bg-[#EBE1D5] py-16 text-pine sm:py-20 lg:py-24"
+	class="bg-[#EBE1D5] py-16 text-pine sm:py-20 lg:py-24"
 >
 	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
 		<!-- Centered Header & Featured Quote -->
 		<div class="mx-auto max-w-2xl text-center">
-			<p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8B6A50]">
+			<p class="text-[11px] font-semibold uppercase text-crimson">
 				In Their Words
 			</p>
 
@@ -63,7 +63,7 @@ const testimonials = [
 				has created a completely different way of travelling.”
 			</blockquote>
 
-			<p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B6A50]">
+			<p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B6A50] text-crimson">
 				Purvi, Assam
 			</p>
 		</div>
@@ -81,16 +81,19 @@ const testimonials = [
 						>
 							“
 						</span>
-						<p class="mt-2 font-serif text-[22px] leading-relaxed text-[#565a51] sm:text-[18px]">
+						<p class="mt-2 font-serif text-[22px] leading-relaxed text-[#565a51]">
 							{item.quote}
 						</p>
 					</div>
 
 					<p class="mt-5 font-serif text-xs">
-						<span class="font-medium text-[#8B6A50]">
+						<span class="text-[18px] font-semibold text-[#8B6A50] text-crimson">
 							{item.name}
 						</span>
-						<span class="text-pine/55"> · {item.location}</span>
+						<span class="text-pine/55 font-semibold text-[18px]">
+							{" "}
+							· {item.location}
+						</span>
 					</p>
 				</article>
 			))}

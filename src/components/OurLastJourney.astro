@@ -37,19 +37,21 @@ const gallerySlides = [
 
 <section
 	id="our-last-journey"
-	class="border-t border-obsidian/10 bg-white py-16 text-pine sm:py-20 lg:py-24"
+	class="bg-white py-16 text-pine sm:py-20 lg:py-24"
 >
 	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
-		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-			<!-- Left Column: Reel Video -->
-			<div class="lg:col-span-6">
-				<div class="mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-xl bg-[#EFE5D2] shadow-sm">
+		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+			<!-- Left Column: Reel Video (9:16, never exceeds 80% of viewport height) -->
+			<div class="flex justify-center lg:col-span-5">
+				<div class="aspect-[9/14] w-full max-w-[min(30rem,55vh)] overflow-hidden rounded-xl bg-[#EFE5D2] shadow-sm">
 					<video
 						data-reel-video
 						src={jugnuVideo}
-						class="h-full w-full object-cover object-center"
+						class="h-full w-full object-cover object-bottom"
 						loop
+						muted
 						playsinline
+						preload="metadata"
 						controls
 						aria-label="Jugnu, November 2026 journey in Chail"
 					></video>
@@ -57,7 +59,7 @@ const gallerySlides = [
 			</div>
 
 			<!-- Right Column: Story, 2-Photo Carousel & CTA -->
-			<div class="lg:col-span-6">
+			<div class="lg:col-span-7">
 				<div class="mb-3 flex items-center gap-3.5">
 					<p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-crimson">
 						Our Last Journey
@@ -77,13 +79,20 @@ const gallerySlides = [
 					Every photograph here is real.
 				</p>
 
-				<!-- Photo Carousel -->
+				<!-- Photo Carousel (auto-slides, crossfade) -->
 				<div class="mt-8" data-journey-gallery>
-					<div class="relative overflow-hidden">
+					<div class="grid">
 						{gallerySlides.map((pair, slideIndex) => (
 							<div
 								data-gallery-slide
-								class={`grid grid-cols-2 gap-4 ${slideIndex === 0 ? "" : "hidden"}`}
+								aria-hidden={
+									slideIndex === 0 ? "false" : "true"
+								}
+								class={`col-start-1 row-start-1 grid grid-cols-2 gap-4 transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+									slideIndex === 0
+										? "opacity-100"
+										: "pointer-events-none opacity-0"
+								}`}
 							>
 								{pair.map((photo) => (
 									<div class="aspect-[16/10] overflow-hidden rounded-lg bg-[#EFE5D2]">
@@ -131,6 +140,7 @@ const gallerySlides = [
 							{gallerySlides.map((_, dotIndex) => (
 								<button
 									type="button"
+									role="tab"
 									data-gallery-dot={dotIndex}
 									class={`h-1.5 w-1.5 rounded-full transition-colors ${
 										dotIndex === 0
@@ -196,6 +206,7 @@ const gallerySlides = [
 </section>
 
 <script>
+	// Reel video: play when in view, pause when out (unless the user paused it)
 	document
 		.querySelectorAll<HTMLVideoElement>("[data-reel-video]")
 		.forEach((video) => {
@@ -234,32 +245,106 @@ const gallerySlides = [
 			observer.observe(video);
 		});
 
-	document.querySelectorAll("[data-journey-gallery]").forEach((gallery) => {
-		const slides = Array.from(
-			gallery.querySelectorAll("[data-gallery-slide]"),
-		);
-		const dots = Array.from(gallery.querySelectorAll("[data-gallery-dot]"));
-		const prevBtn = gallery.querySelector("[data-gallery-prev]");
-		const nextBtn = gallery.querySelector("[data-gallery-next]");
-		let activeIndex = 0;
+	// Gallery: crossfade carousel with autoplay
+	document
+		.querySelectorAll<HTMLElement>("[data-journey-gallery]")
+		.forEach((gallery) => {
+			const INTERVAL = 5000;
+			const slides = Array.from(
+				gallery.querySelectorAll<HTMLElement>("[data-gallery-slide]"),
+			);
+			const dots = Array.from(
+				gallery.querySelectorAll<HTMLElement>("[data-gallery-dot]"),
+			);
+			const prevBtn = gallery.querySelector("[data-gallery-prev]");
+			const nextBtn = gallery.querySelector("[data-gallery-next]");
+			const reduceMotion = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			).matches;
 
-		const showSlide = (nextIndex: number) => {
-			activeIndex = (nextIndex + slides.length) % slides.length;
-			slides.forEach((slide, idx) => {
-				slide.classList.toggle("hidden", idx !== activeIndex);
-			});
-			dots.forEach((dot, idx) => {
-				const isActive = idx === activeIndex;
-				dot.classList.toggle("bg-crimson", isActive);
-				dot.classList.toggle("bg-pine/25", !isActive);
-				dot.setAttribute("aria-selected", String(isActive));
-			});
-		};
+			let activeIndex = 0;
+			let timer: number | null = null;
+			let inView = false;
+			let hovering = false;
+			let focused = false;
 
-		prevBtn?.addEventListener("click", () => showSlide(activeIndex - 1));
-		nextBtn?.addEventListener("click", () => showSlide(activeIndex + 1));
-		dots.forEach((dot, idx) =>
-			dot.addEventListener("click", () => showSlide(idx)),
-		);
-	});
+			const showSlide = (nextIndex: number) => {
+				activeIndex = (nextIndex + slides.length) % slides.length;
+				slides.forEach((slide, idx) => {
+					const isActive = idx === activeIndex;
+					slide.classList.toggle("opacity-100", isActive);
+					slide.classList.toggle("opacity-0", !isActive);
+					slide.classList.toggle("pointer-events-none", !isActive);
+					slide.setAttribute("aria-hidden", String(!isActive));
+				});
+				dots.forEach((dot, idx) => {
+					const isActive = idx === activeIndex;
+					dot.classList.toggle("bg-crimson", isActive);
+					dot.classList.toggle("bg-pine/25", !isActive);
+					dot.setAttribute("aria-selected", String(isActive));
+				});
+			};
+
+			const stop = () => {
+				if (timer !== null) {
+					window.clearInterval(timer);
+					timer = null;
+				}
+			};
+
+			// Runs only while visible, not hovered/focused, and the tab is active
+			const sync = () => {
+				stop();
+				if (
+					reduceMotion ||
+					slides.length < 2 ||
+					!inView ||
+					hovering ||
+					focused ||
+					document.hidden
+				)
+					return;
+				timer = window.setInterval(
+					() => showSlide(activeIndex + 1),
+					INTERVAL,
+				);
+			};
+
+			const go = (index: number) => {
+				showSlide(index);
+				sync(); // restart the countdown after manual navigation
+			};
+
+			prevBtn?.addEventListener("click", () => go(activeIndex - 1));
+			nextBtn?.addEventListener("click", () => go(activeIndex + 1));
+			dots.forEach((dot, idx) =>
+				dot.addEventListener("click", () => go(idx)),
+			);
+
+			gallery.addEventListener("mouseenter", () => {
+				hovering = true;
+				sync();
+			});
+			gallery.addEventListener("mouseleave", () => {
+				hovering = false;
+				sync();
+			});
+			gallery.addEventListener("focusin", () => {
+				focused = true;
+				sync();
+			});
+			gallery.addEventListener("focusout", () => {
+				focused = false;
+				sync();
+			});
+			document.addEventListener("visibilitychange", sync);
+
+			new IntersectionObserver(
+				(entries) => {
+					inView = entries.some((e) => e.isIntersecting);
+					sync();
+				},
+				{ threshold: 0.3 },
+			).observe(gallery);
+		});
 </script>

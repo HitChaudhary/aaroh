@@ -279,7 +279,7 @@ const journeys: Journey[] = [
 						type="button"
 						data-filter={f.key}
 						aria-pressed={i === 0 ? "true" : "false"}
-						class="journey-filter pb-2 font-serif text-[15px] text-body hover:text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-gold aria-pressed:text-heading"
+						class="journey-filter pb-2 font-serif text-[18px] text-semibold text-body hover:text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-gold aria-pressed:text-heading"
 					>
 						{f.label}
 					</button>
@@ -319,7 +319,7 @@ const journeys: Journey[] = [
 					</p>
 
 					<div class="mt-auto pt-5">
-						<div class="flex items-center gap-6 font-serif text-sm text-body text-[20px] font-semibold">
+						<div class="flex items-center gap-6 font-serif text-sm text-crimson text-[20px] font-semibold">
 							<span class="inline-flex items-center gap-2">
 								<svg
 									class="h-4 w-4"
@@ -342,7 +342,7 @@ const journeys: Journey[] = [
 								</svg>
 								{journey.days}
 							</span>
-							<span class="inline-flex items-center gap-2">
+							<span class="inline-flex items-center gap-2 text-crimson">
 								<svg
 									class="h-4 w-4"
 									viewBox="0 0 20 20"
@@ -365,9 +365,9 @@ const journeys: Journey[] = [
 								type="button"
 								data-journey-trigger
 								data-journey={JSON.stringify(journey)}
-								class="journey-cta inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+								class="journey-cta inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-crimson focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
 							>
-								<span>View Journey</span>
+								<span>View enquire</span>
 								<span class="journey-arrow" aria-hidden="true">
 									→
 								</span>
@@ -379,7 +379,7 @@ const journeys: Journey[] = [
 		</div>
 
 		<!-- Bottom Link -->
-		<div class="mt-14" data-reveal="cta">
+		<div class="mt-14 text-center" data-reveal="cta">
 			<a
 				href="#explore-india"
 				class="journey-cta inline-flex items-center gap-2 border-b border-heading pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"

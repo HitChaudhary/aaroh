@@ -1,0 +1,122 @@
+---
+const testimonials = [
+	{
+		quote:
+			'“Everything felt thoughtfully chosen, yet nothing felt staged or touristy. I returned home calmer, more connected, and already curious about where Aaroh will take us next.”',
+		name: 'Rohit',
+		location: 'Delhi',
+	},
+	{
+		quote:
+			'“I came expecting a beautiful holiday, but the Aangan journey changed something in me. Aaroh made travel feel deeply personal — I’m already waiting for the next journey.”',
+		name: 'Bansi',
+		location: 'Washington, D.C.',
+	},
+	{
+		quote:
+			'“This wasn’t sightseeing with a polished itinerary; it felt like genuinely experiencing Spiti and the Himalayan culture. I’ve travelled often, but never quite like this.”',
+		name: 'Shivam',
+		location: 'Chandigarh',
+	},
+	{
+		quote:
+			'“Somewhere between the beautiful hike and celebrating my festive holidays with their special touch, this stopped feeling like a trip and became a memory I’ll carry for years. I would travel with Aaroh again without thinking twice.”',
+		name: 'Raghav',
+		location: 'Sangaria',
+	},
+	{
+		quote:
+			'“I expected good arrangements, but I didn’t expect the journey to affect me so personally. Aaroh doesn’t simply show you a destination — it changes how you experience it.”',
+		name: 'Kishan',
+		location: 'Delhi',
+	},
+];
+---
+
+<section
+	id="testimonials"
+	class="border-t border-obsidian/10 bg-[#EBE1D5] py-16 text-pine sm:py-20 lg:py-24"
+>
+	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
+		<!-- Centered Header & Featured Quote -->
+		<div class="mx-auto max-w-2xl text-center">
+			<p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8B6A50]">
+				In Their Words
+			</p>
+
+			<h2 class="mt-3 font-serif text-4xl font-normal leading-[1.12] tracking-tight text-pine sm:text-5xl">
+				What travellers carry<br />
+				home.
+			</h2>
+
+			<div class="mx-auto my-5 h-px w-8 bg-[#8B6A50]/50" aria-hidden="true"></div>
+
+			<span
+				class="block font-serif text-2xl leading-none text-[#8B6A50]/70"
+				aria-hidden="true"
+			>
+				“
+			</span>
+
+			<blockquote class="mt-2 font-serif text-lg italic leading-relaxed text-pine/90 sm:text-xl">
+				“The most memorable part was the Aangan evening for me — something no regular tour
+				company would have thought of. Aaroh has created a completely different way of
+				travelling.”
+			</blockquote>
+
+			<p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B6A50]">
+				Purvi, Assam
+			</p>
+		</div>
+
+		<div class="mt-8 h-px w-full bg-obsidian/10" aria-hidden="true"></div>
+
+		<!-- 3x2 Testimonial Cards Grid -->
+		<div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				testimonials.map((item) => (
+					<article class="flex flex-col justify-between rounded-lg border border-obsidian/8 bg-[#F6F1EA] p-6">
+						<div>
+							<span
+								class="block font-serif text-lg leading-none text-[#8B6A50]/65"
+								aria-hidden="true"
+							>
+								“
+							</span>
+							<p class="mt-2 font-serif text-sm leading-relaxed text-pine/90 sm:text-[15px]">
+								{item.quote}
+							</p>
+						</div>
+
+						<p class="mt-5 font-serif text-xs">
+							<span class="font-medium text-[#8B6A50]">{item.name}</span>
+							<span class="text-pine/55"> · {item.location}</span>
+						</p>
+					</article>
+				))
+			}
+
+			<!-- 6th Dashed Editorial Card -->
+			<div class="flex min-h-[180px] flex-col items-center justify-center rounded-lg border border-dashed border-pine/20 p-6 text-center">
+				<svg
+					class="mb-2.5 h-5 w-5 text-[#8B6A50]"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.35"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M12 3l-4.5 6h3l-3.5 5h10l-3.5-5h3L12 3z" />
+					<path d="M12 14v6" />
+				</svg>
+				<p class="font-serif text-xs italic leading-relaxed text-[#8B6A50]">
+					Small journeys.<br />
+					Told by the people<br />
+					who took them.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>

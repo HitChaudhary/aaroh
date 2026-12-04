@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import bg2 from "../assets/bg2.avif";
+---
+
+<section
+	id="what-aaroh-is"
+	class="border-t border-obsidian/10 bg-white py-16 text-[#223228] sm:py-20 lg:py-24"
+>
+	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
+		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+			<!-- Left Column: Editorial Text -->
+			<div class="lg:col-span-5">
+				<p class="font-serif text-base italic tracking-wide text-[#8B6A50] sm:text-lg">
+					What Aaroh Is
+				</p>
+
+				<h2 class="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-[#223228] sm:text-5xl lg:text-[3.3rem]">
+					Aaroh designs unhurried journeys across India.
+				</h2>
+
+				<p class="mt-7 font-serif text-lg leading-relaxed text-[#3B4B40] sm:text-[1.22rem]">
+					Some begin as our idea. Some begin as a place we love. Both
+					end up walked, checked, and yours to feel.
+				</p>
+
+				<p class="mt-5 font-serif text-[15px] leading-relaxed text-[#4E5E53] sm:text-base">
+					We don’t sell a list of places. We build each journey around
+					one thing — a place, a season, a festival worth the whole
+					trip — and remove everything that isn’t it. Every journey
+					belongs to a community with its own needs; more are being
+					built.
+				</p>
+			</div>
+
+			<!-- Right Column: Landscape Image -->
+			<div class="lg:col-span-7">
+				<div class="aspect-[16/11] w-full overflow-hidden rounded-xl bg-[#EFE5D2]">
+					<Image
+						src={bg2}
+						alt="Unhurried journey along a mountain meadow trail at sunrise"
+						class="h-full w-full object-cover object-center"
+						loading="lazy"
+					/>
+				</div>
+			</div>
+		</div>
+
+		<!-- Centered Italic Caption -->
+		<p class="mt-12 text-center font-serif text-sm italic leading-relaxed text-[#8B6A50] sm:mt-16 sm:text-base">
+			The journeys we invent,
+			<br />
+			and the ones we perfect.
+		</p>
+	</div>
+</section>

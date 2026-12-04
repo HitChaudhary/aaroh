@@ -1,0 +1,250 @@
+---
+import { Image } from "astro:assets";
+import bg1 from "../assets/bg2.avif";
+
+interface Interest {
+	title: string;
+	description: string;
+	icon: "lotus" | "yoga" | "camera" | "calendar" | "mountain";
+	image?: string;
+	useLocalBg?: boolean;
+	alt: string;
+}
+
+const interests: Interest[] = [
+	{
+		title: "Sound Healing",
+		description: "Rest, listen and realign in the hills.",
+		icon: "lotus",
+		image: "https://media.istockphoto.com/id/1074959548/photo/beautiful-attractive-asian-woman-practice-yoga-lotus-pose-on-the-pool-above-the-mountain-peak.jpg?s=2048x2048&w=is&k=20&c=8h-aMxjMzpXdJ9EI9JaiC1X0w6DdgPoc9SiStB85v3Q=",
+		alt: "Serene Himalayan peaks in Zanskar Valley at quiet morning light",
+	},
+	{
+		title: "Yoga",
+		description: "Move, breathe and reconnect with yourself.",
+		icon: "yoga",
+		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Kee_monastery_Spiti_Valley_%28edited%29.jpg/960px-Kee_monastery_Spiti_Valley_%28edited%29.jpg",
+		alt: "High-altitude monastery and calm mountain ridges in Spiti Valley",
+	},
+	{
+		title: "Wildlife Photography",
+		description: "Track, observe and capture the wild.",
+		icon: "camera",
+		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/960px-NohKaLikai_Falls_V2_Wiki.jpg",
+		alt: "Emerald cliffs and wild cloud forests in Meghalaya",
+	},
+	{
+		title: "Festivals",
+		description: "Experience India’s living traditions.",
+		icon: "calendar",
+		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hampi_virupaksha_temple_sunrise.jpg/960px-Hampi_virupaksha_temple_sunrise.jpg",
+		alt: "Virupaksha Temple silhouette at sunrise in Hampi",
+	},
+	{
+		title: "Nature & Treks",
+		description: "Walk through serene landscapes and remote trails.",
+		icon: "mountain",
+		useLocalBg: true,
+		alt: "Traveler walking along a sunlit mountain meadow trail at sunrise",
+	},
+];
+---
+
+<section
+	id="follow-your-interest"
+	class="relative border-t border-obsidian/10 bg-cream py-16 text-obsidian sm:py-20 lg:py-24"
+>
+	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
+		<!-- Section Header -->
+		<div class="max-w-2xl">
+			<div class="mb-3 flex items-center gap-3.5">
+				<p class="text-xs font-semibold uppercase tracking-[0.24em] text-crimson">
+					Journeys by Interest
+				</p>
+				<span class="h-px w-12 bg-crimson/65" aria-hidden="true"></span>
+			</div>
+
+			<h2 class="font-serif text-4xl font-semibold tracking-tight text-pine sm:text-5xl lg:text-6xl">
+				Follow Your Interest
+			</h2>
+
+			<p class="mt-4 font-serif text-xl font-medium italic leading-relaxed text-pine/90 sm:text-[1.35rem]">
+				Thematic journeys that bring you closer to what you love — from
+				deep rest to wild encounters and living traditions.
+			</p>
+		</div>
+
+		<!-- 5 Interest Cards Row -->
+		<div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+			{interests.map((item) => (
+				<a
+					href="#journeys"
+					class="group relative flex aspect-[3/4] min-h-[300px] flex-col justify-end overflow-hidden rounded-xl border border-obsidian/10 bg-pine shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+				>
+					{item.useLocalBg ? (
+						<Image
+							src={bg1}
+							alt={item.alt}
+							loading="lazy"
+							class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+						/>
+					) : (
+						<img
+							src={item.image}
+							alt={item.alt}
+							loading="lazy"
+							decoding="async"
+							class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+						/>
+					)}
+
+					{/* Bottom Gradient Scrim */}
+					<div
+						class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#131815]/95 via-[#131815]/45 to-transparent transition-opacity duration-300 group-hover:from-[#131815]"
+						aria-hidden="true"
+					/>
+
+					{/* Card Content */}
+					<div class="relative z-10 p-5">
+						<div class="mb-2.5 text-cream/90" aria-hidden="true">
+							{item.icon === "lotus" && (
+								<svg
+									class="h-6 w-6"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.35"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M12 4.5c2 2.4 2.8 5 2.4 7.5-.7.4-1.5.6-2.4.6s-1.7-.2-2.4-.6C9.2 9.5 10 6.9 12 4.5z" />
+									<path d="M14.4 12c2.5-2 4.8-2.2 6.6-1-1 2.7-3 4.8-6 5.5" />
+									<path d="M9.6 12C7.1 10 4.8 9.8 3 11c1 2.7 3 4.8 6 5.5" />
+									<path d="M5 17.5c2.2 1.3 4.6 2 7 2s4.8-.7 7-2" />
+								</svg>
+							)}
+							{item.icon === "yoga" && (
+								<svg
+									class="h-6 w-6"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.35"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<circle cx="12" cy="5.5" r="2" />
+									<path d="M12 8.5v5" />
+									<path d="M7.5 11.5L12 10l4.5 1.5" />
+									<path d="M5 18.5c2.2-1.5 4.5-2 7-2s4.8.5 7 2" />
+									<path d="M8.5 16.5l3.5-3 3.5 3" />
+								</svg>
+							)}
+							{item.icon === "camera" && (
+								<svg
+									class="h-6 w-6"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.35"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.3-2h5l1.3 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9z" />
+									<circle cx="12" cy="13" r="3.2" />
+								</svg>
+							)}
+							{item.icon === "calendar" && (
+								<svg
+									class="h-6 w-6"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.35"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<rect
+										x="4"
+										y="5.5"
+										width="16"
+										height="14"
+										rx="2"
+									/>
+									<path d="M8 3.5v4M16 3.5v4M4 10h16" />
+									<path d="M8.5 14h2M13.5 14h2M8.5 17h2" />
+								</svg>
+							)}
+							{item.icon === "mountain" && (
+								<svg
+									class="h-6 w-6"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.35"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M3 18.5L9.5 7l4 6.5 3-4.5L21 18.5H3z" />
+									<path d="M7.5 11.5l2 1 1.8-1.1" />
+								</svg>
+							)}
+						</div>
+
+						<div class="flex items-end justify-between gap-3">
+							<div>
+								<h3 class="font-serif text-2xl font-semibold leading-tight tracking-tight text-cream sm:text-[1.6rem]">
+									{item.title}
+								</h3>
+								<p class="mt-1.5 font-serif text-sm font-medium italic leading-snug text-cream/95 sm:text-[15px]">
+									{item.description}
+								</p>
+							</div>
+
+							<span
+								class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cream/65 text-cream transition-all duration-300 group-hover:border-gold-light group-hover:bg-gold-light/15 group-hover:text-gold-light"
+								aria-hidden="true"
+							>
+								<svg
+									class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+									viewBox="0 0 16 14"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M1 7h13" />
+									<path d="M9.5 2.5L14 7l-4.5 4.5" />
+								</svg>
+							</span>
+						</div>
+					</div>
+				</a>
+			))}
+		</div>
+
+		<!-- Bottom-Left CTA -->
+		<div class="mt-8">
+			<a
+				href="#journeys"
+				class="group inline-flex items-center gap-3 border-b border-crimson/55 pb-1.5 text-sm font-semibold uppercase tracking-[0.2em] text-crimson transition-colors duration-200 hover:border-crimson hover:text-crimson-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+			>
+				<span>Browse All Interests</span>
+				<svg
+					class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+					viewBox="0 0 18 14"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M1 7h15" />
+					<path d="M11 2l5 5-5 5" />
+				</svg>
+			</a>
+		</div>
+	</div>
+</section>

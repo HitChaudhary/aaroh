@@ -1,0 +1,326 @@
+---
+import { Image } from "astro:assets";
+import bg1 from "../assets/bg1.jpg";
+---
+
+<section
+	id="hero"
+	class="hero-section relative flex min-h-screen w-full items-end overflow-hidden bg-obsidian pb-16 pt-32 sm:pb-24 lg:items-center lg:pb-0 lg:pt-24"
+>
+	<!-- Cinematic Background -->
+	<div class="hero-image-wrap absolute inset-0 overflow-hidden">
+		<Image
+			src={bg1}
+			alt="A lone traveler walking along a sunlit meadow trail toward mountain peaks and a calm lake at sunrise"
+			class="hero-bg absolute inset-0 h-full w-full object-cover object-center"
+			loading="eager"
+			fetchpriority="high"
+		/>
+	</div>
+
+	<!-- Atmospheric Overlays -->
+	<div
+		class="hero-overlay hero-overlay-top pointer-events-none absolute inset-0"
+		aria-hidden="true"
+	></div>
+
+	<div
+		class="hero-overlay hero-overlay-side pointer-events-none absolute inset-0"
+		aria-hidden="true"
+	></div>
+
+	<!-- Subtle Cinematic Light -->
+	<div
+		class="hero-light pointer-events-none absolute inset-0"
+		aria-hidden="true"
+	></div>
+
+	<!-- Hero Content -->
+	<div class="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-12">
+		<div class="max-w-2xl">
+			<!-- Eyebrow -->
+			<div class="hero-eyebrow mb-6 flex items-center gap-3">
+				<span
+					class="hero-rule h-px w-10 origin-left bg-gold"
+					aria-hidden="true"
+				></span>
+
+				<p class="hero-eyebrow-text text-xs font-semibold uppercase tracking-[0.26em] text-gold-light sm:text-sm">
+					Aaroh · Across India
+				</p>
+			</div>
+
+			<!-- Main Heading -->
+			<h1 class="hero-heading font-serif text-4xl font-medium leading-[1.08] tracking-tight text-cream drop-shadow-[0_2px_16px_rgba(20,27,25,0.45)] sm:text-6xl lg:text-7xl">
+				<span class="hero-line block overflow-hidden pb-[0.06em]">
+					<span class="hero-line-inner block">
+						Journeys across India,
+					</span>
+				</span>
+
+				<span class="hero-line block overflow-hidden pb-[0.06em]">
+					<span class="hero-line-inner block">
+						<span class="hero-accent italic text-gold-light">
+							authored
+						</span>
+						<span class="hero-ending"> — not arranged.</span>
+					</span>
+				</span>
+			</h1>
+
+			<!-- CTA -->
+			<div class="hero-cta mt-9 flex flex-wrap items-center gap-4">
+				<a
+					href="#journeys"
+					class="hero-button group inline-flex items-center gap-3 rounded-full border border-gold-light/60 bg-gold px-7 py-3.5 text-sm font-semibold tracking-[0.08em] text-obsidian shadow-[0_10px_30px_-8px_rgba(230,168,76,0.55)] transition-all duration-500 hover:-translate-y-1 hover:bg-gold-light hover:shadow-[0_14px_34px_-6px_rgba(243,200,122,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+				>
+					<span>Explore Journeys</span>
+
+					<svg
+						class="hero-arrow h-4 w-4"
+						viewBox="0 0 20 20"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M4 10h12" />
+						<path d="M11 5l5 5-5 5" />
+					</svg>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Atmospheric color treatment */
+	.hero-overlay-top {
+		background: linear-gradient(
+			180deg,
+			rgba(20, 27, 25, 0.55) 0%,
+			transparent 42%,
+			rgba(20, 27, 25, 0.78) 100%
+		);
+	}
+
+	.hero-overlay-side {
+		background: linear-gradient(
+			90deg,
+			rgba(20, 27, 25, 0.78) 0%,
+			rgba(20, 27, 25, 0.42) 48%,
+			transparent 100%
+		);
+	}
+
+	.hero-light {
+		background: linear-gradient(
+			110deg,
+			rgba(243, 200, 122, 0.09),
+			transparent 45%
+		);
+		opacity: 0;
+	}
+
+	/* Refined button interaction */
+	.hero-button:hover .hero-arrow {
+		transform: translateX(4px);
+	}
+
+	.hero-arrow {
+		transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-arrow {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from "gsap";
+
+	let activeContext: gsap.Context | undefined;
+	let activeHero: HTMLElement | null = null;
+
+	function initHero() {
+		const hero = document.querySelector<HTMLElement>("#hero");
+
+		if (!hero || hero === activeHero) return;
+
+		// Clean up the previous Astro page instance.
+		activeContext?.revert();
+		activeContext = undefined;
+		activeHero = hero;
+
+		// Respect accessibility preferences.
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			return;
+		}
+
+		const bg = hero.querySelector(".hero-bg");
+		const overlays = hero.querySelectorAll(".hero-overlay");
+		const light = hero.querySelector(".hero-light");
+		const rule = hero.querySelector(".hero-rule");
+		const eyebrow = hero.querySelector(".hero-eyebrow-text");
+		const lines = hero.querySelectorAll(".hero-line-inner");
+		const accent = hero.querySelector(".hero-accent");
+		const ending = hero.querySelector(".hero-ending");
+		const cta = hero.querySelector(".hero-cta");
+
+		if (!bg || !rule || !eyebrow || !cta || !accent || !ending) return;
+
+		activeContext = gsap.context(() => {
+			// Establish initial states before playing the timeline.
+			gsap.set(bg, {
+				scale: 1.13,
+				opacity: 0.75,
+				transformOrigin: "center center",
+			});
+
+			gsap.set(overlays, { opacity: 0 });
+			gsap.set(light, { opacity: 0 });
+			gsap.set(rule, { scaleX: 0 });
+			gsap.set(eyebrow, { y: 18, opacity: 0 });
+			gsap.set(lines, { yPercent: 115 });
+			gsap.set(accent, { opacity: 0, y: 22 });
+			gsap.set(ending, { opacity: 0 });
+			gsap.set(cta, { y: 24, opacity: 0, scale: 0.97 });
+
+			const tl = gsap.timeline({
+				defaults: {
+					ease: "power3.out",
+				},
+			});
+
+			// 01 — Establish the cinematic environment.
+			tl.to(
+				bg,
+				{
+					scale: 1.035,
+					opacity: 1,
+					duration: 2.8,
+					ease: "power2.out",
+				},
+				0,
+			);
+
+			// 02 — Atmospheric overlays.
+			tl.to(
+				overlays,
+				{
+					opacity: 1,
+					duration: 2,
+					stagger: 0.2,
+				},
+				0.15,
+			);
+
+			tl.to(
+				light,
+				{
+					opacity: 1,
+					duration: 2.4,
+					ease: "sine.out",
+				},
+				0.3,
+			);
+
+			// 03 — Gold divider draws, then eyebrow appears.
+			tl.to(
+				rule,
+				{
+					scaleX: 1,
+					duration: 0.85,
+					ease: "power3.inOut",
+				},
+				0.75,
+			);
+
+			tl.to(
+				eyebrow,
+				{
+					y: 0,
+					opacity: 1,
+					duration: 0.9,
+				},
+				1.0,
+			);
+
+			// 04 — Editorial heading reveal.
+			tl.to(
+				lines,
+				{
+					yPercent: 0,
+					duration: 1.25,
+					stagger: 0.2,
+					ease: "power4.out",
+				},
+				1.15,
+			);
+
+			// 05 — Emphasize the signature word.
+			tl.to(
+				accent,
+				{
+					y: 0,
+					opacity: 1,
+					duration: 0.8,
+					ease: "power3.out",
+				},
+				2.05,
+			);
+
+			tl.to(
+				ending,
+				{
+					opacity: 1,
+					duration: 0.7,
+				},
+				2.15,
+			);
+
+			// 06 — Final call to action.
+			tl.to(
+				cta,
+				{
+					y: 0,
+					opacity: 1,
+					scale: 1,
+					duration: 1,
+					ease: "back.out(1.25)",
+				},
+				2.45,
+			);
+
+			// 07 — Very subtle ambient image movement.
+			tl.to(
+				bg,
+				{
+					scale: 1.065,
+					duration: 18,
+					ease: "sine.inOut",
+					yoyo: true,
+					repeat: -1,
+				},
+				3.6,
+			);
+		}, hero);
+	}
+
+	function cleanupHero() {
+		activeContext?.revert();
+		activeContext = undefined;
+		activeHero = null;
+	}
+
+	// Initial page load.
+	initHero();
+
+	// Astro View Transitions compatibility.
+	document.addEventListener("astro:page-load", initHero);
+	document.addEventListener("astro:before-swap", cleanupHero);
+</script>

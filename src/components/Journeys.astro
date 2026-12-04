@@ -1,0 +1,820 @@
+---
+type JourneyStatus = "Open" | "Waiting" | "Closed";
+
+interface Journey {
+	id: string;
+	place: string;
+	region: string;
+	date: string;
+	description: string;
+	status: JourneyStatus;
+	statusHeadline: string;
+	statusNote: string;
+	ctaLabel: string;
+	image: string;
+	alt: string;
+}
+
+const journeys: Journey[] = [
+	{
+		id: "zanskar",
+		place: "Zanskar",
+		region: "Ladakh",
+		date: "14 – 22 Jun 2026",
+		description:
+			"Walk high glacial passes beneath Gonbo Rangjon and spend unhurried evenings in remote cliffside monasteries.",
+		status: "Open",
+		statusHeadline: "Bookings Open · 4 Places Left",
+		statusNote:
+			"Small cohort of 10 travelers. Includes mountain homestays, local Ladakhi guides, and acclimatization pacing.",
+		ctaLabel: "Request Departure Dossier",
+		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Gonbo_Rangjon_Shinko_La_Zanskar_Jun24_A7CR_00332.jpg/960px-Gonbo_Rangjon_Shinko_La_Zanskar_Jun24_A7CR_00332.jpg",
+		alt: "Gonbo Rangjon peak rising above the Zanskar valley trail in Ladakh",
+	},
+	{
+		id: "spiti",
+		place: "Spiti Valley",
+		region: "Himachal Pradesh",
+		date: "04 – 11 Jul 2026",
+		description:
+			"Trace ancient whitewashed gompas perched above the Spiti river across stark high-altitude desert plateaus.",
+		status: "Waiting",
+		statusHeadline: "Waitlist Active · Cohort Full",
+		statusNote:
+			"All 10 seats for July are currently held. Join the priority waitlist to receive first notice if a place opens.",
+		ctaLabel: "Join Priority Waitlist",
+		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Kee_monastery_Spiti_Valley_%28edited%29.jpg/960px-Kee_monastery_Spiti_Valley_%28edited%29.jpg",
+		alt: "Key Monastery perched on a terraced ridge in Spiti Valley",
+	},
+	{
+		id: "meghalaya",
+		place: "Meghalaya",
+		region: "Khasi Hills",
+		date: "18 – 24 Sep 2026",
+		description:
+			"Follow monsoon mist through emerald cloud forests, living root bridges, and sunlit limestone canyon falls.",
+		status: "Open",
+		statusHeadline: "Bookings Open · 6 Places Left",
+		statusNote:
+			"Post-monsoon clarity with guided forest walks led by Khasi conservationists and village hosts.",
+		ctaLabel: "Request Departure Dossier",
+		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/960px-NohKaLikai_Falls_V2_Wiki.jpg",
+		alt: "Nohkalikai Falls plunging through lush green cliffs in Meghalaya",
+	},
+	{
+		id: "hampi",
+		place: "Hampi",
+		region: "Karnataka",
+		date: "12 – 17 Nov 2026",
+		description:
+			"Wander boulder-strewn Vijayanagara stone sanctuaries and calm Tungabhadra riverbanks at golden sunrise.",
+		status: "Waiting",
+		statusHeadline: "Waitlist Active · 2nd Group Pending",
+		statusNote:
+			"Our November architectural study walk is at capacity; a second late-November departure is under review.",
+		ctaLabel: "Join Priority Waitlist",
+		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hampi_virupaksha_temple_sunrise.jpg/960px-Hampi_virupaksha_temple_sunrise.jpg",
+		alt: "Virupaksha Temple gopuram silhouetted against a warm Hampi sunrise",
+	},
+	{
+		id: "kutch",
+		place: "Rann of Kutch",
+		region: "Gujarat",
+		date: "05 – 10 Dec 2026",
+		description:
+			"Cross luminous white salt horizons and quiet weaving villages under expansive winter twilight skies.",
+		status: "Closed",
+		statusHeadline: "Departure Closed · Season Complete",
+		statusNote:
+			"Bookings for this December crossing are closed. Leave your email to receive early dates for Winter 2027.",
+		ctaLabel: "Notify Me for 2027",
+		image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Salt_desert%2C_Great_Rann_of_Kutch_%2816494913578%29.jpg/960px-Salt_desert%2C_Great_Rann_of_Kutch_%2816494913578%29.jpg",
+		alt: "Endless white salt flats of the Great Rann of Kutch in Gujarat",
+	},
+];
+
+const statusBadgeStyles: Record<JourneyStatus, { pill: string; dot: string }> =
+	{
+		Open: {
+			pill: "border-teal-sky/60 bg-obsidian/80 text-cream",
+			dot: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]",
+		},
+		Waiting: {
+			pill: "border-gold/60 bg-obsidian/80 text-gold-light",
+			dot: "bg-gold shadow-[0_0_8px_rgba(230,168,76,0.85)]",
+		},
+		Closed: {
+			pill: "border-crimson/70 bg-obsidian/85 text-sand",
+			dot: "bg-crimson-hover",
+		},
+	};
+---
+
+<style>
+	/* =========================================
+	   JOURNEY SECTION ANIMATIONS
+	========================================= */
+
+	:root {
+		--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+		--ease-media: cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	/* Scroll reveal default (visible if JS/observer hasn't gated it) */
+	[data-reveal] {
+		opacity: 1;
+		transform: none;
+	}
+
+	.reveal-ready [data-reveal] {
+		opacity: 0;
+		transform: translate3d(0, 24px, 0);
+		transition:
+			opacity 720ms var(--ease-out-expo),
+			transform 720ms var(--ease-out-expo);
+	}
+
+	.reveal-ready [data-reveal].is-animating {
+		will-change: opacity, transform;
+	}
+
+	.reveal-ready [data-reveal].is-revealed {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	/* Accent rule draw */
+	.journey-rule {
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: transform 650ms var(--ease-out-expo) 120ms;
+	}
+
+	.reveal-ready [data-reveal="heading"].is-revealed .journey-rule {
+		transform: scaleX(1);
+	}
+
+	/* Staggered card entrance */
+	.journey-card:nth-child(1) {
+		transition-delay: 0ms;
+	}
+	.journey-card:nth-child(2) {
+		transition-delay: 90ms;
+	}
+	.journey-card:nth-child(3) {
+		transition-delay: 180ms;
+	}
+	.journey-card:nth-child(4) {
+		transition-delay: 270ms;
+	}
+	.journey-card:nth-child(5) {
+		transition-delay: 360ms;
+	}
+
+	/* Image scale + subtle parallax drift */
+	.journey-image {
+		transform: scale(1.02) translate3d(0, 0, 0);
+		transition: transform 950ms var(--ease-media);
+	}
+
+	.journey-card:hover .journey-image,
+	.journey-card:focus-within .journey-image {
+		transform: scale(1.075) translate3d(0, -2px, 0);
+		will-change: transform;
+	}
+
+	/* Subtle light sheen across card surface on hover */
+	.journey-sheen {
+		background: linear-gradient(
+			115deg,
+			transparent 20%,
+			rgba(255, 248, 231, 0.06) 48%,
+			transparent 76%
+		);
+		transform: translateX(-110%);
+		transition: transform 850ms var(--ease-out-expo);
+	}
+
+	.journey-card:hover .journey-sheen {
+		transform: translateX(110%);
+	}
+
+	/* Card hover & elevation */
+	.journey-card {
+		transition:
+			transform 420ms var(--ease-out-expo),
+			border-color 320ms ease,
+			background-color 320ms ease,
+			box-shadow 420ms var(--ease-out-expo);
+	}
+
+	.journey-card:hover {
+		will-change: transform, box-shadow;
+		box-shadow: 0 20px 46px -22px rgba(0, 0, 0, 0.65);
+	}
+
+	/* Open status indicator pulse */
+	.journey-status-dot.is-open {
+		animation: journey-status-pulse 2.8s ease-in-out infinite;
+	}
+
+	@keyframes journey-status-pulse {
+		0%,
+		100% {
+			box-shadow:
+				0 0 0 0 rgba(52, 211, 153, 0.15),
+				0 0 8px rgba(52, 211, 153, 0.7);
+		}
+		50% {
+			box-shadow:
+				0 0 0 5px rgba(52, 211, 153, 0.06),
+				0 0 14px rgba(52, 211, 153, 0.9);
+		}
+	}
+
+	/* Modal backdrop & panel */
+	.journey-modal-backdrop {
+		opacity: 0;
+		transition: opacity 280ms ease;
+	}
+
+	.journey-modal-backdrop.is-visible {
+		opacity: 1;
+	}
+
+	.journey-modal-panel {
+		opacity: 0;
+		transform: translate3d(0, 22px, 0) scale(0.97);
+		transition:
+			opacity 280ms ease,
+			transform 420ms var(--ease-out-expo);
+	}
+
+	.journey-modal-backdrop.is-visible .journey-modal-panel {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+
+	/* Feedback banner entrance */
+	.modal-feedback-enter {
+		animation: feedback-pop 340ms var(--ease-out-expo) both;
+	}
+
+	@keyframes feedback-pop {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 6px, 0);
+		}
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	/* Reduced motion accessibility */
+	@media (prefers-reduced-motion: reduce) {
+		.reveal-ready [data-reveal],
+		.journey-rule,
+		.journey-image,
+		.journey-sheen,
+		.journey-card,
+		.journey-modal-backdrop,
+		.journey-modal-panel,
+		.modal-feedback-enter {
+			transition: none !important;
+			transform: none !important;
+			animation: none !important;
+			will-change: auto !important;
+		}
+
+		.reveal-ready [data-reveal] {
+			opacity: 1 !important;
+		}
+
+		.journey-rule {
+			transform: scaleX(1) !important;
+		}
+
+		.journey-status-dot.is-open {
+			animation: none !important;
+		}
+	}
+</style>
+
+<section
+	id="journeys"
+	class="relative border-t border-cream/10 bg-obsidian py-20 sm:py-24 lg:py-28"
+>
+	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
+		<!-- Heading -->
+		<div class="mb-12 max-w-xl" data-reveal="heading">
+			<div class="mb-3 flex items-center gap-3">
+				<span
+					class="journey-rule h-px w-8 bg-gold"
+					aria-hidden="true"
+				></span>
+				<p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light">
+					Season 2026 · Curated Departures
+				</p>
+			</div>
+
+			<h2 class="font-serif text-4xl font-medium tracking-tight text-cream sm:text-5xl">
+				Journeys
+			</h2>
+		</div>
+
+		<!-- Journey Cards -->
+		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+			{journeys.map((journey) => {
+				const badge = statusBadgeStyles[journey.status];
+
+				return (
+					<article
+						data-reveal="card"
+						class="journey-card group relative flex flex-col overflow-hidden rounded-2xl border border-cream/12 bg-pine/70 hover:-translate-y-1.5 hover:border-gold/50 hover:bg-pine"
+					>
+						<div
+							class="journey-sheen pointer-events-none absolute inset-0 z-10"
+							aria-hidden="true"
+						/>
+
+						<!-- Card Image -->
+						<div class="relative aspect-[3/4] min-h-[340px] overflow-hidden bg-obsidian xl:min-h-[380px]">
+							<img
+								src={journey.image}
+								alt={journey.alt}
+								loading="lazy"
+								decoding="async"
+								class="journey-image h-full w-full object-cover object-center"
+							/>
+
+							<div
+								class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"
+								aria-hidden="true"
+							/>
+
+							<!-- Status Badge -->
+							<button
+								type="button"
+								data-journey-trigger
+								data-journey={JSON.stringify(journey)}
+								class={`absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${badge.pill}`}
+								aria-label={`${journey.place} status: ${journey.status}. Open status details`}
+							>
+								<span
+									class={`journey-status-dot h-2 w-2 rounded-full ${badge.dot} ${journey.status === "Open" ? "is-open" : ""}`}
+									aria-hidden="true"
+								/>
+								<span>{journey.status}</span>
+							</button>
+
+							<!-- Place and Region -->
+							<div class="absolute inset-x-5 bottom-4 z-20">
+								<p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-light/90">
+									{journey.region}
+								</p>
+
+								<h3 class="font-serif text-2xl font-medium leading-tight text-cream xl:text-[1.75rem]">
+									{journey.place}
+								</h3>
+							</div>
+						</div>
+
+						<!-- Card Details -->
+						<div class="relative z-20 flex flex-1 flex-col justify-between p-5 xl:p-6">
+							<div>
+								<p class="mb-2.5 text-sm font-medium tracking-[0.04em] text-gold-light">
+									{journey.date}
+								</p>
+
+								<p class="text-sm leading-relaxed text-sand/90">
+									{journey.description}
+								</p>
+							</div>
+
+							<button
+								type="button"
+								data-journey-trigger
+								data-journey={JSON.stringify(journey)}
+								class="mt-5 inline-flex items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.1em] text-cream/90 transition-colors hover:text-gold-light focus:outline-none focus-visible:underline"
+							>
+								<span>View {journey.status} status</span>
+
+								<svg
+									class="h-4 w-4 transition-transform duration-250 ease-out group-hover:translate-x-1"
+									viewBox="0 0 20 20"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M5 10h10" />
+									<path d="M11 6l4 4-4 4" />
+								</svg>
+							</button>
+						</div>
+					</article>
+				);
+			})}
+		</div>
+
+		<!-- Bottom CTA -->
+		<div class="mt-12 flex justify-center" data-reveal="cta">
+			<a
+				href="#journeys"
+				class="group inline-flex items-center gap-3 rounded-full border border-gold/60 bg-crimson px-8 py-3.5 text-sm font-semibold tracking-[0.08em] text-cream shadow-[0_10px_28px_-8px_rgba(158,47,38,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-light hover:bg-crimson-hover active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+			>
+				<span>Explore Your Journeys</span>
+
+				<svg
+					class="h-4 w-4 text-gold-light transition-transform duration-300 group-hover:translate-x-1"
+					viewBox="0 0 20 20"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M4 10h12" />
+					<path d="M11 5l5 5-5 5" />
+				</svg>
+			</a>
+		</div>
+	</div>
+
+	<!-- Status Modal -->
+	<div
+		id="journey-modal"
+		class="journey-modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/80 p-4 backdrop-blur-sm"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="modal-place"
+	>
+		<div class="journey-modal-panel relative w-full max-w-lg overflow-hidden rounded-2xl border border-gold/30 bg-pine shadow-2xl">
+			<button
+				id="modal-close"
+				type="button"
+				class="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-cream/20 bg-obsidian/75 text-cream transition-all duration-200 hover:scale-105 hover:border-gold hover:text-gold-light active:scale-95"
+				aria-label="Close pop-up"
+			>
+				<svg
+					class="h-4 w-4"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+				>
+					<path d="M6 6l12 12M18 6L6 18" />
+				</svg>
+			</button>
+
+			<div class="relative h-48 w-full overflow-hidden bg-obsidian">
+				<img
+					id="modal-image"
+					src=""
+					alt=""
+					class="h-full w-full object-cover"
+				/>
+
+				<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-pine via-obsidian/30 to-transparent"></div>
+
+				<span
+					id="modal-status-pill"
+					class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em]"
+				>
+					<span
+						id="modal-status-dot"
+						class="h-2 w-2 rounded-full"
+					></span>
+					<span id="modal-status-text"></span>
+				</span>
+			</div>
+
+			<div class="p-6">
+				<div class="flex flex-wrap items-baseline justify-between gap-2">
+					<div>
+						<p
+							id="modal-region"
+							class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-light"
+						></p>
+
+						<h3
+							id="modal-place"
+							class="font-serif text-3xl font-medium text-cream"
+						></h3>
+					</div>
+
+					<p
+						id="modal-date"
+						class="text-xs font-medium tracking-[0.06em] text-sand"
+					></p>
+				</div>
+
+				<p
+					id="modal-description"
+					class="mt-3 text-sm leading-relaxed text-cream/85"
+				></p>
+
+				<div class="mt-5 rounded-xl border border-cream/10 bg-obsidian/60 p-4">
+					<p
+						id="modal-status-headline"
+						class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-light"
+					></p>
+
+					<p
+						id="modal-status-note"
+						class="mt-1.5 text-xs leading-relaxed text-sand"
+					></p>
+				</div>
+
+				<form id="modal-form" class="mt-5 space-y-3">
+					<div class="flex flex-col gap-2.5 sm:flex-row">
+						<input
+							id="modal-email"
+							type="email"
+							required
+							placeholder="Your email address"
+							class="flex-1 rounded-full border border-cream/20 bg-obsidian/70 px-4 py-2.5 text-sm text-cream placeholder:text-sand/50 transition-colors focus:border-gold focus:outline-none"
+						/>
+
+						<button
+							id="modal-submit"
+							type="submit"
+							class="rounded-full bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-obsidian transition-all duration-200 hover:bg-gold-light active:scale-[0.98]"
+						></button>
+					</div>
+
+					<p
+						id="modal-feedback"
+						class="hidden text-xs font-medium text-emerald-300"
+						role="status"
+						aria-live="polite"
+					></p>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	interface JourneyData {
+		id: string;
+		place: string;
+		region: string;
+		date: string;
+		description: string;
+		status: "Open" | "Waiting" | "Closed";
+		statusHeadline: string;
+		statusNote: string;
+		ctaLabel: string;
+		image: string;
+		alt: string;
+	}
+
+	const pillClasses: Record<
+		JourneyData["status"],
+		{ pill: string; dot: string }
+	> = {
+		Open: {
+			pill: "border-teal-sky/70 bg-obsidian/85 text-cream",
+			dot: "bg-emerald-400",
+		},
+		Waiting: {
+			pill: "border-gold/70 bg-obsidian/85 text-gold-light",
+			dot: "bg-gold",
+		},
+		Closed: {
+			pill: "border-crimson/70 bg-obsidian/85 text-sand",
+			dot: "bg-crimson-hover",
+		},
+	};
+
+	let activeObserver: IntersectionObserver | null = null;
+	let activeCloseTimer: number | null = null;
+	let lastTrigger: HTMLElement | null = null;
+
+	function cleanupJourneysSection() {
+		if (activeObserver) {
+			activeObserver.disconnect();
+			activeObserver = null;
+		}
+		if (activeCloseTimer !== null) {
+			window.clearTimeout(activeCloseTimer);
+			activeCloseTimer = null;
+		}
+		document.body.style.overflow = "";
+	}
+
+	function initJourneysSection() {
+		cleanupJourneysSection();
+
+		const section = document.getElementById("journeys");
+		if (!section) return;
+
+		const revealElements =
+			section.querySelectorAll<HTMLElement>("[data-reveal]");
+		const prefersReducedMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+
+		if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+			revealElements.forEach((el) => el.classList.add("is-revealed"));
+		} else {
+			document.documentElement.classList.add("reveal-ready");
+
+			activeObserver = new IntersectionObserver(
+				(entries, observer) => {
+					entries.forEach((entry) => {
+						if (!entry.isIntersecting) return;
+						const target = entry.target as HTMLElement;
+						target.classList.add("is-animating");
+
+						requestAnimationFrame(() => {
+							target.classList.add("is-revealed");
+						});
+
+						target.addEventListener(
+							"transitionend",
+							() => target.classList.remove("is-animating"),
+							{ once: true },
+						);
+
+						observer.unobserve(target);
+					});
+				},
+				{
+					threshold: 0.12,
+					rootMargin: "0px 0px -48px 0px",
+				},
+			);
+
+			revealElements.forEach((el) => activeObserver?.observe(el));
+		}
+
+		const modal = document.getElementById("journey-modal");
+		const modalClose = document.getElementById("modal-close");
+		const modalImage = document.getElementById(
+			"modal-image",
+		) as HTMLImageElement | null;
+		const modalRegion = document.getElementById("modal-region");
+		const modalPlace = document.getElementById("modal-place");
+		const modalDate = document.getElementById("modal-date");
+		const modalDescription = document.getElementById("modal-description");
+		const modalStatusPill = document.getElementById("modal-status-pill");
+		const modalStatusDot = document.getElementById("modal-status-dot");
+		const modalStatusText = document.getElementById("modal-status-text");
+		const modalStatusHeadline = document.getElementById(
+			"modal-status-headline",
+		);
+		const modalStatusNote = document.getElementById("modal-status-note");
+		const modalSubmit = document.getElementById("modal-submit");
+		const modalForm = document.getElementById(
+			"modal-form",
+		) as HTMLFormElement | null;
+		const modalEmail = document.getElementById(
+			"modal-email",
+		) as HTMLInputElement | null;
+		const modalFeedback = document.getElementById("modal-feedback");
+
+		let currentJourney: JourneyData | null = null;
+
+		const openModal = (
+			data: JourneyData,
+			triggerEl?: HTMLElement | null,
+		) => {
+			if (!modal) return;
+			lastTrigger = triggerEl ?? null;
+			currentJourney = data;
+
+			if (activeCloseTimer !== null) {
+				window.clearTimeout(activeCloseTimer);
+				activeCloseTimer = null;
+			}
+
+			if (modalImage) {
+				modalImage.src = data.image;
+				modalImage.alt = data.alt;
+			}
+
+			if (modalRegion) modalRegion.textContent = data.region;
+			if (modalPlace) modalPlace.textContent = data.place;
+			if (modalDate) modalDate.textContent = data.date;
+			if (modalDescription)
+				modalDescription.textContent = data.description;
+			if (modalStatusText) modalStatusText.textContent = data.status;
+			if (modalStatusHeadline)
+				modalStatusHeadline.textContent = data.statusHeadline;
+			if (modalStatusNote) modalStatusNote.textContent = data.statusNote;
+			if (modalSubmit) modalSubmit.textContent = data.ctaLabel;
+
+			if (modalStatusPill && modalStatusDot) {
+				modalStatusPill.className = `absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] backdrop-blur-md ${pillClasses[data.status].pill}`;
+				modalStatusDot.className = `h-2 w-2 rounded-full ${pillClasses[data.status].dot}`;
+			}
+
+			if (modalFeedback) {
+				modalFeedback.textContent = "";
+				modalFeedback.classList.add("hidden");
+				modalFeedback.classList.remove("modal-feedback-enter");
+			}
+
+			modalForm?.reset();
+			modal.classList.remove("hidden");
+			modal.classList.add("flex");
+			document.body.style.overflow = "hidden";
+
+			requestAnimationFrame(() => {
+				modal.classList.add("is-visible");
+				modalClose?.focus({ preventScroll: true });
+			});
+		};
+
+		const closeModal = () => {
+			if (!modal || modal.classList.contains("hidden")) return;
+
+			modal.classList.remove("is-visible");
+			document.body.style.overflow = "";
+
+			const delay = prefersReducedMotion ? 0 : 420;
+			activeCloseTimer = window.setTimeout(() => {
+				if (!modal.classList.contains("is-visible")) {
+					modal.classList.add("hidden");
+					modal.classList.remove("flex");
+					lastTrigger?.focus({ preventScroll: true });
+					lastTrigger = null;
+				}
+			}, delay);
+		};
+
+		section
+			.querySelectorAll<HTMLButtonElement>("[data-journey-trigger]")
+			.forEach((btn) => {
+				btn.addEventListener("click", () => {
+					const raw = btn.getAttribute("data-journey");
+					if (!raw) return;
+
+					try {
+						const parsed = JSON.parse(raw) as JourneyData;
+						openModal(parsed, btn);
+					} catch {
+						console.error("Unable to load journey details.");
+					}
+				});
+			});
+
+		modalClose?.addEventListener("click", closeModal);
+
+		modal?.addEventListener("click", (event) => {
+			if (event.target === modal) {
+				closeModal();
+			}
+		});
+
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (
+				event.key === "Escape" &&
+				modal &&
+				!modal.classList.contains("hidden")
+			) {
+				closeModal();
+			}
+		};
+		document.addEventListener("keydown", onKeyDown, { once: true });
+
+		modalForm?.addEventListener("submit", (event) => {
+			event.preventDefault();
+			if (!modalEmail?.value || !currentJourney || !modalFeedback) return;
+
+			const verb =
+				currentJourney.status === "Open"
+					? "Dossier request noted"
+					: currentJourney.status === "Waiting"
+						? "Added to waitlist"
+						: "2027 interest saved";
+
+			modalFeedback.textContent = `${verb} for ${currentJourney.place} (${modalEmail.value}).`;
+			modalFeedback.classList.remove("hidden", "modal-feedback-enter");
+			void modalFeedback.offsetWidth;
+			modalFeedback.classList.add("modal-feedback-enter");
+			modalForm.reset();
+		});
+	}
+
+	document.addEventListener("astro:page-load", initJourneysSection);
+	document.addEventListener("astro:before-swap", cleanupJourneysSection);
+
+	if (
+		document.readyState === "complete" ||
+		document.readyState === "interactive"
+	) {
+		initJourneysSection();
+	} else {
+		document.addEventListener("DOMContentLoaded", initJourneysSection, {
+			once: true,
+		});
+	}
+</script>

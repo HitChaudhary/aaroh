@@ -1,0 +1,225 @@
+---
+import { Image } from "astro:assets";
+import bg1 from "../assets/bg5.webp";
+
+const gallerySlides = [
+	[
+		{
+			src: "https://www.aarohescapes.com/images/jugnu/real/welcome-tilak-800.webp",
+			alt: "Chail heritage estate framed by tall Himalayan deodar pines",
+		},
+		{
+			src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Leo_Spiti_NH505_Himachal_Jun18_D72_6785.jpg/960px-Leo_Spiti_NH505_Himachal_Jun18_D72_6785.jpg",
+			alt: "Mountain river valley winding through Himachal Pradesh",
+		},
+	],
+	[
+		{
+			src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Thikse_Monastery.jpg/960px-Thikse_Monastery.jpg",
+			alt: "Whitewashed hillside monastery beneath snow-covered peaks",
+		},
+		{
+			src: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/960px-NohKaLikai_Falls_V2_Wiki.jpg",
+			alt: "Lush green mountain cliffs and mist-filled valley",
+		},
+	],
+	[
+		{
+			src: "https://upload.wikimedia.org/wikipedia/commons/4/47/Jaisalmer_forteresse.jpg",
+			alt: "Warm golden light across sandstone heritage architecture",
+		},
+		{
+			src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hampi_virupaksha_temple_sunrise.jpg/960px-Hampi_virupaksha_temple_sunrise.jpg",
+			alt: "Sunrise silhouettes over stone temple towers",
+		},
+	],
+];
+---
+
+<section
+	id="our-last-journey"
+	class="border-t border-obsidian/10 bg-cream py-16 text-pine sm:py-20 lg:py-24"
+>
+	<div class="mx-auto max-w-[96rem] px-5 sm:px-8 lg:px-10">
+		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+			<!-- Left Column: Large Featured Photograph -->
+			<div class="lg:col-span-6">
+				<div class="aspect-[11/10] w-full overflow-hidden rounded-sm bg-[#EFE5D2] shadow-sm">
+					<Image
+						src={bg1}
+						alt="Travelers walking along a sunlit forest and meadow trail in the Himalayas"
+						class="h-full w-full object-cover object-center"
+						loading="lazy"
+					/>
+				</div>
+			</div>
+
+			<!-- Right Column: Story, 2-Photo Carousel & CTA -->
+			<div class="lg:col-span-6">
+				<div class="mb-3 flex items-center gap-3.5">
+					<p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-crimson">
+						Our Last Journey
+					</p>
+					<span
+						class="h-px w-12 bg-crimson/65"
+						aria-hidden="true"
+					></span>
+				</div>
+
+				<h2 class="font-serif text-4xl font-medium leading-[1.1] tracking-tight text-pine sm:text-5xl">
+					Jugnu, November 2026 — as it really looked.
+				</h2>
+
+				<p class="mt-4 max-w-md font-serif text-lg italic leading-relaxed text-pine/90">
+					Four days after Diwali in Chail, with our first guests.
+					Every photograph here is real.
+				</p>
+
+				<!-- Photo Carousel -->
+				<div class="mt-8" data-journey-gallery>
+					<div class="relative overflow-hidden">
+						{gallerySlides.map((pair, slideIndex) => (
+							<div
+								data-gallery-slide
+								class={`grid grid-cols-2 gap-4 ${slideIndex === 0 ? "" : "hidden"}`}
+							>
+								{pair.map((photo) => (
+									<div class="aspect-[16/10] overflow-hidden rounded-lg bg-[#EFE5D2]">
+										<img
+											src={photo.src}
+											alt={photo.alt}
+											loading="lazy"
+											decoding="async"
+											class="h-full w-full object-cover object-center"
+										/>
+									</div>
+								))}
+							</div>
+						))}
+					</div>
+
+					<!-- Carousel Controls: Prev Arrow, Dots, Next Arrow -->
+					<div class="mt-5 flex items-center justify-between">
+						<button
+							type="button"
+							data-gallery-prev
+							class="flex h-8 w-8 items-center justify-center rounded-full border border-pine/35 text-pine/80 transition-colors hover:border-pine hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+							aria-label="Previous photographs"
+						>
+							<svg
+								class="h-3.5 w-3.5"
+								viewBox="0 0 16 14"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M15 7H2" />
+								<path d="M6.5 2.5L2 7l4.5 4.5" />
+							</svg>
+						</button>
+
+						<div
+							class="flex items-center gap-2"
+							role="tablist"
+							aria-label="Gallery slides"
+						>
+							{gallerySlides.map((_, dotIndex) => (
+								<button
+									type="button"
+									data-gallery-dot={dotIndex}
+									class={`h-1.5 w-1.5 rounded-full transition-colors ${
+										dotIndex === 0
+											? "bg-crimson"
+											: "bg-pine/25 hover:bg-pine/50"
+									}`}
+									aria-label={`Show gallery slide ${dotIndex + 1}`}
+									aria-selected={
+										dotIndex === 0 ? "true" : "false"
+									}
+								/>
+							))}
+						</div>
+
+						<button
+							type="button"
+							data-gallery-next
+							class="flex h-8 w-8 items-center justify-center rounded-full border border-pine/35 text-pine/80 transition-colors hover:border-pine hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+							aria-label="Next photographs"
+						>
+							<svg
+								class="h-3.5 w-3.5"
+								viewBox="0 0 16 14"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M1 7h13" />
+								<path d="M9.5 2.5L14 7l-4.5 4.5" />
+							</svg>
+						</button>
+					</div>
+				</div>
+
+				<!-- Bottom CTA Link -->
+				<div class="mt-7">
+					<a
+						href="#journeys"
+						class="group inline-flex items-center gap-3 border-b border-crimson/55 pb-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-crimson transition-colors duration-200 hover:border-crimson hover:text-crimson-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+					>
+						<span>See the Whole Journey</span>
+						<svg
+							class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+							viewBox="0 0 18 14"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.6"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M1 7h15" />
+							<path d="M11 2l5 5-5 5" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll("[data-journey-gallery]").forEach((gallery) => {
+		const slides = Array.from(
+			gallery.querySelectorAll("[data-gallery-slide]"),
+		);
+		const dots = Array.from(gallery.querySelectorAll("[data-gallery-dot]"));
+		const prevBtn = gallery.querySelector("[data-gallery-prev]");
+		const nextBtn = gallery.querySelector("[data-gallery-next]");
+		let activeIndex = 0;
+
+		const showSlide = (nextIndex: number) => {
+			activeIndex = (nextIndex + slides.length) % slides.length;
+			slides.forEach((slide, idx) => {
+				slide.classList.toggle("hidden", idx !== activeIndex);
+			});
+			dots.forEach((dot, idx) => {
+				const isActive = idx === activeIndex;
+				dot.classList.toggle("bg-crimson", isActive);
+				dot.classList.toggle("bg-pine/25", !isActive);
+				dot.setAttribute("aria-selected", String(isActive));
+			});
+		};
+
+		prevBtn?.addEventListener("click", () => showSlide(activeIndex - 1));
+		nextBtn?.addEventListener("click", () => showSlide(activeIndex + 1));
+		dots.forEach((dot, idx) =>
+			dot.addEventListener("click", () => showSlide(idx)),
+		);
+	});
+</script>
